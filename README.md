@@ -1,298 +1,288 @@
 
+<div align="center">
+
 # Enterprise IT Infrastructure & Active Directory Lab
 
-![VMware](https://img.shields.io/badge/VMware-Workstation-607078?style=for-the-badge&logo=vmware)
-![Windows](https://img.shields.io/badge/Windows-10%2F11-0078D6?style=for-the-badge)
-![Ubuntu](https://img.shields.io/badge/Ubuntu-24.04_LTS-E95420?style=for-the-badge&logo=ubuntu)
+**Virtualization | System Administration | Networking | Technical Support**
+
+![VMware](https://img.shields.io/badge/VMware-607078?style=for-the-badge&logo=vmware&logoColor=white)
+![Windows](https://img.shields.io/badge/Windows-0078D6?style=for-the-badge)
+![Ubuntu](https://img.shields.io/badge/Ubuntu-E95420?style=for-the-badge&logo=ubuntu&logoColor=white)
+![Linux](https://img.shields.io/badge/Linux-FCC624?style=for-the-badge&logo=linux&logoColor=black)
 ![PowerShell](https://img.shields.io/badge/PowerShell-5391FE?style=for-the-badge)
-![Networking](https://img.shields.io/badge/Networking-TCP%2FIP-green?style=for-the-badge)
-![SSH](https://img.shields.io/badge/Remote_Access-SSH-black?style=for-the-badge)
+![Bash](https://img.shields.io/badge/Bash-4EAA25?style=for-the-badge&logo=gnubash&logoColor=white)
+
+</div>
+
+---
 
 ## Project Overview
 
-A hands-on IT infrastructure and desktop support home lab designed to demonstrate practical skills in Windows and Linux administration, virtualization, network diagnostics, user account management, system monitoring and remote server access.
+A virtualized enterprise IT infrastructure lab focused on Windows and Linux system administration, desktop support, network diagnostics, remote access, user management and infrastructure monitoring.
 
-The project also includes an Active Directory reference environment illustrating enterprise identity management, DNS and domain authentication.
+The lab simulates common IT support and system administration tasks, alongside an Active Directory reference environment for understanding enterprise identity management.
 
-## Project Objectives
-
-- Deploy virtual machines using VMware Workstation.
-- Perform Windows and Linux system administration.
-- Monitor system resources and service availability.
-- Perform network diagnostics and connectivity troubleshooting.
-- Access Linux servers remotely using PuTTY and PowerShell.
-- Manage Windows local user accounts.
-- Understand enterprise Active Directory infrastructure.
-
-## Lab Architecture
+## Infrastructure Architecture
 
 ```mermaid
 flowchart TD
-    A[Windows 11 Host] --> B[VMware Workstation]
-    B --> C[Ubuntu Server 24.04 LTS]
-    B --> D[Windows 10 Pro]
-    A -->|SSH - PuTTY and PowerShell| C
-    C --> E[Linux Administration]
-    C --> F[Resource Monitoring]
-    D --> G[Desktop Support]
-    D --> H[Local User Management]
-    D --> I[Network Diagnostics]
+    HOST["Physical Host Machine"] --> VM["VMware Workstation"]
+    VM --> NAT["Virtual NAT Network"]
+    NAT --> UB["Ubuntu Server 24.04 LTS"]
+    NAT --> WIN["Windows 10 Pro"]
 
-    subgraph Reference Environment
-        J[Windows Server - DC01]
-        J --> K[Active Directory]
-        J --> L[DNS Server]
-        J --> M[Windows 11 Domain Client]
-        K --> N[Users, Groups and OUs]
-    end
+    HOST -->|SSH / PuTTY| UB
+    HOST -->|PowerShell SSH| UB
+
+    UB --> L1["Linux Administration"]
+    UB --> L2["Resource Monitoring"]
+    UB --> L3["Service Management"]
+
+    WIN --> W1["Desktop Support"]
+    WIN --> W2["User Management"]
+    WIN --> W3["Network Diagnostics"]
+
+    style HOST fill:#1e3a5f,color:#fff
+    style VM fill:#64748b,color:#fff
+    style NAT fill:#0f766e,color:#fff
+    style UB fill:#e95420,color:#fff
+    style WIN fill:#0078d6,color:#fff
 ```
 
-## Technologies and Tools
+## Technology Stack
 
-| Category | Technologies |
+<div align="center">
+
+<img src="https://skillicons.dev/icons?i=windows,ubuntu,linux,bash,powershell,git,github" />
+
+</div>
+
+| Layer | Technologies |
 |---|---|
 | Virtualization | VMware Workstation |
-| Operating Systems | Windows 10, Windows 11, Ubuntu Server |
-| System Administration | PowerShell, Bash, CMD |
+| Operating Systems | Windows 10/11, Ubuntu Server 24.04 LTS |
+| Administration | PowerShell, Bash, CMD |
+| Networking | TCP/IP, NAT, DNS, DHCP concepts |
 | Remote Access | SSH, PuTTY |
-| Networking | TCP/IP, DNS, DHCP, NAT |
-| Windows Utilities | Device Manager, Windows Services, System Information |
-| Monitoring | Linux CLI, systemctl, uptime, free, df |
-| AD Reference Environment | Windows Server, AD DS, DNS, ADUC |
+| Diagnostics | Device Manager, System Information |
+| Monitoring | systemctl, uptime, free, df, lsblk |
+| Identity Management Reference | Active Directory, AD DS, DNS |
 
 ---
 
 ## 01. Linux Server Administration
 
-### Virtual Machine Configuration
+<img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/ubuntu/ubuntu-original.svg" width="65" />
 
-Ubuntu Server deployed in VMware Workstation with virtual CPU, memory, storage and NAT networking.
+### Implementation
 
-![Ubuntu VM](01-Ubuntu-Server/01-vm-configuration.png)
+- Ubuntu Server deployment using VMware.
+- Virtual CPU, memory and storage configuration.
+- SSH remote access using PuTTY and PowerShell.
+- Network interface and routing inspection.
+- CPU load, memory and storage monitoring.
+- SSH service status verification.
 
-### Remote Server Access Using PuTTY
+### Remote Administration Workflow
 
-Established an SSH session from the Windows host to Ubuntu Server.
+```mermaid
+sequenceDiagram
+    participant A as Administrator
+    participant P as PuTTY / PowerShell
+    participant S as Ubuntu Server
 
-![PuTTY SSH](01-Ubuntu-Server/02-putty-ssh-login.png)
+    A->>P: Initiate SSH connection
+    P->>S: Connect through TCP port 22
+    S-->>P: Authentication request
+    P->>S: User authentication
+    S-->>A: Remote terminal access
+    A->>S: Execute administration commands
+    S-->>A: System information and results
+```
 
-### System Resource Monitoring
+### Linux Commands
 
-Inspected operating system information, memory utilization, disk usage, system uptime and storage partitions.
-
-![Resource Monitoring](01-Ubuntu-Server/03-system-resource-monitoring.png)
-
-### Network Configuration and SSH Service
-
-Examined IP addressing, network interfaces, routing information and SSH service availability.
-
-![Network Configuration](01-Ubuntu-Server/04-network-and-ssh-service.png)
-
-### Remote Access Using PowerShell
-
-Accessed Ubuntu Server through SSH using the Windows terminal and verified the active user, hostname and uptime.
-
-![PowerShell SSH](01-Ubuntu-Server/05-powershell-ssh-session.png)
-
-### Linux Commands Used
-
-| Command | Purpose |
+| Command | Function |
 |---|---|
-| `hostnamectl` | System and hostname information |
-| `ip a` | Network interface information |
-| `ip route` | Routing table inspection |
+| `hostnamectl` | System identification |
+| `ip a` | Network interfaces |
+| `ip route` | Routing table |
 | `free -h` | Memory utilization |
-| `df -h` | Disk space utilization |
-| `lsblk` | Storage and partition information |
-| `uptime` | Server uptime and system load |
-| `systemctl status ssh` | SSH service monitoring |
-| `whoami` | Current user verification |
+| `df -h` | Disk utilization |
+| `lsblk` | Storage devices |
+| `uptime` | System uptime and load |
+| `systemctl status ssh` | SSH service status |
+| `whoami` | User verification |
+
+[View Lab Documentation](./01-Ubuntu-Server/)
 
 ---
 
 ## 02. Windows Desktop Support
 
-### Windows Virtual Machine Configuration
+<img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/windows11/windows11-original.svg" width="65" />
 
-Windows 10 Pro environment deployed using VMware Workstation for desktop administration and troubleshooting.
+### Implementation
 
-![Windows VM](02-Windows-Desktop-Support/01-vm-configuration.png)
+- Windows 10 Pro virtual machine deployment.
+- Local user account creation using PowerShell.
+- Hardware and device driver inspection.
+- Windows service management and inspection.
+- Operating system and hardware diagnostics.
+- Network connectivity testing.
 
-### Network Diagnostics
+### Troubleshooting Workflow
 
-Performed connectivity testing using Windows Command Prompt.
+```mermaid
+flowchart TD
+    A["Identify Issue"] --> B["Collect System Information"]
+    B --> C["Check Hardware and Services"]
+    C --> D["Perform Network Diagnostics"]
+    D --> E{"Issue Identified?"}
+    E -->|Yes| F["Determine Corrective Action"]
+    E -->|No| G["Further Investigation"]
+    G --> B
+    F --> H["Verify Resolution"]
+    H --> I["Document Findings"]
 
-The initial ping returned a destination-host-unreachable message, identifying a connectivity issue for further troubleshooting.
+    style A fill:#0078d6,color:#fff
+    style E fill:#b45309,color:#fff
+    style I fill:#15803d,color:#fff
+```
 
-![Network Diagnostics](02-Windows-Desktop-Support/02-network-diagnostics-failed-ping.png)
+*The workflow represents the standard troubleshooting approach. The lab connectivity test identified a destination-host-unreachable issue requiring further investigation.*
 
-### Hardware and Driver Inspection
+### Windows Administration Tools
 
-Used Device Manager to inspect hardware components, display adapters, network adapters and device drivers.
-
-![Device Manager](02-Windows-Desktop-Support/03-device-manager.png)
-
-### User Account Management
-
-Created a local HelpDeskUser account using Windows PowerShell.
-
-![User Management](02-Windows-Desktop-Support/04-local-user-creation.png)
-
-### Windows Services Administration
-
-Inspected Windows services, service status and startup configurations using the Services management console.
-
-![Windows Services](02-Windows-Desktop-Support/05-windows-services.png)
-
-### System Information and Diagnostics
-
-Collected operating system, processor, memory, virtualization and installed update information using PowerShell.
-
-![System Information](02-Windows-Desktop-Support/06-system-information.png)
-
-### Windows Tools and Commands
-
-| Tool or Command | Purpose |
+| Tool | Function |
 |---|---|
-| `hostname` | Computer identification |
-| `ping` | Connectivity diagnostics |
-| `ipconfig /all` | IP configuration inspection |
-| `nslookup` | DNS diagnostics |
-| `systeminfo` | System information |
-| `New-LocalUser` | Local account creation |
-| `Get-LocalUser` | Local account inspection |
-| `devmgmt.msc` | Device Manager |
-| `services.msc` | Windows Services |
+| PowerShell | User and system administration |
+| Command Prompt | Network diagnostics |
+| Device Manager | Hardware and driver inspection |
+| Windows Services | Service status inspection |
+| System Information | Hardware and OS diagnostics |
+
+[View Lab Documentation](./02-Windows-Desktop-Support/)
 
 ---
 
 ## 03. Active Directory Reference Environment
 
-> This section documents a reference lab supplied by a friend for learning enterprise Active Directory administration. It is separate from my independently implemented Windows and Linux lab.
+### Enterprise Domain Architecture
 
-### Domain Controller and AD DS
+```mermaid
+flowchart TD
+    DC["Windows Server - DC01"]
+    DC --> AD["Active Directory Domain Services"]
+    DC --> DNS["DNS Server"]
+    AD --> DOMAIN["corp.local"]
+    DOMAIN --> USERS["Corp-Users OU"]
+    DOMAIN --> COMPUTERS["Corp-Computers OU"]
+    DOMAIN --> GROUPS["Corp-Groups OU"]
+    GROUPS --> IT["IT-Support Security Group"]
+    DNS --> CLIENT["Windows 11 Client"]
+    CLIENT -->|Domain Authentication| DC
 
-Reference Windows Server environment with Active Directory Domain Services and DNS roles.
+    style DC fill:#0078d6,color:#fff
+    style AD fill:#4338ca,color:#fff
+    style DNS fill:#0f766e,color:#fff
+    style DOMAIN fill:#64748b,color:#fff
+    style CLIENT fill:#0078d6,color:#fff
+```
 
-![Domain Controller](03-Active-Directory-Reference/01-domain-controller-installed.png)
+### Reference Modules
 
-### Organizational Unit Structure
+- Active Directory Domain Services
+- Domain controller configuration
+- Organizational units
+- Domain user management
+- Security groups
+- DNS forward lookup zones
+- Windows domain joining
+- Domain authentication
 
-Enterprise directory structure containing organizational units for users, computers and security groups.
+*This section contains peer-provided reference documentation for learning enterprise Active Directory administration.*
 
-![Organizational Units](03-Active-Directory-Reference/02-ou-structure.png)
-
-### Domain User Management
-
-Example domain user accounts organized within the corporate directory.
-
-![Domain Users](03-Active-Directory-Reference/03-domain-users.png)
-
-### Security Group Management
-
-Example IT-Support security group for centralized access management.
-
-![Security Groups](03-Active-Directory-Reference/04-security-group.png)
-
-### DNS Server Configuration
-
-Forward lookup zone and DNS records supporting the corporate domain environment.
-
-![DNS Configuration](03-Active-Directory-Reference/05-dns-zone.png)
-
-### Windows Domain Joining
-
-Windows 11 client connected to the `corp.local` domain.
-
-![Domain Joining](03-Active-Directory-Reference/06-client-domain-joined.png)
-
-### Domain Authentication
-
-Domain user authentication and logon server verification using Windows Command Prompt.
-
-![Domain Authentication](03-Active-Directory-Reference/07-domain-authentication.png)
+[View Active Directory Reference Documentation](./03-Active-Directory-Reference/)
 
 ---
 
-## Skills Demonstrated
+## Infrastructure Monitoring
 
-- Windows desktop administration
-- Linux server administration
-- VMware virtualization
-- System resource monitoring
-- Network connectivity diagnostics
-- Windows local user management
-- Remote server administration
-- Hardware and driver inspection
-- Windows and Linux service monitoring
-- PowerShell and Linux command-line utilities
-- Technical documentation
+```mermaid
+flowchart LR
+    A["Infrastructure"] --> B["System Health"]
+    A --> C["Network Health"]
+    A --> D["Service Health"]
 
-### Additional Active Directory Learning
+    B --> E["CPU Load"]
+    B --> F["Memory"]
+    B --> G["Storage"]
 
-- Active Directory Domain Services
-- Organizational Units
-- Domain users and security groups
-- DNS administration
-- Domain joining and authentication
+    C --> H["IP Addressing"]
+    C --> I["Connectivity"]
+    C --> J["Routing"]
 
-## Project Structure
+    D --> K["SSH Service"]
+    D --> L["Windows Services"]
+```
+
+## Technical Skills
+
+| Infrastructure | System Administration | Technical Support |
+|---|---|---|
+| VMware Virtualization | Windows Administration | Desktop Troubleshooting |
+| TCP/IP Networking | Linux Administration | Hardware Diagnostics |
+| NAT Networking | User Management | Driver Inspection |
+| Network Diagnostics | Service Monitoring | Remote Support |
+| SSH Connectivity | Resource Monitoring | Technical Documentation |
+
+## Repository Structure
 
 ```text
 enterprise-it-infrastructure-lab/
-|
-|-- 01-Ubuntu-Server/
-|   |-- VM Configuration
-|   |-- SSH Remote Access
-|   |-- Resource Monitoring
-|   |-- Network Configuration
-|   |-- PowerShell SSH
-|
-|-- 02-Windows-Desktop-Support/
-|   |-- VM Configuration
-|   |-- Network Diagnostics
-|   |-- Device Manager
-|   |-- Local User Management
-|   |-- Windows Services
-|   |-- System Information
-|
-|-- 03-Active-Directory-Reference/
-|   |-- Domain Controller
-|   |-- Organizational Units
-|   |-- Domain Users
-|   |-- Security Groups
-|   |-- DNS Configuration
-|   |-- Domain Joining
-|   |-- Domain Authentication
-|
-|-- README.md
+│
+├── 01-Ubuntu-Server/
+├── 02-Windows-Desktop-Support/
+├── 03-Active-Directory-Reference/
+└── README.md
 ```
+
+## Lab Documentation
+
+| Module | Documentation |
+|---|---|
+| Linux Server Administration | [Explore](./01-Ubuntu-Server/) |
+| Windows Desktop Support | [Explore](./02-Windows-Desktop-Support/) |
+| Active Directory Reference | [Explore](./03-Active-Directory-Reference/) |
 
 ## Project Status
 
-- [x] Ubuntu Server deployment
-- [x] Windows desktop deployment
+- [x] Virtual machine deployment
+- [x] Windows desktop administration
+- [x] Linux server administration
 - [x] SSH remote access
-- [x] System resource monitoring
 - [x] Network diagnostic testing
-- [x] Local user account creation
-- [x] Windows service inspection
+- [x] Local user management
+- [x] System resource monitoring
+- [x] Service inspection
 - [x] Active Directory reference documentation
-- [x] Independent Active Directory implementation
-- [x] Domain password reset and account unlock testing
-- [x] Group Policy configuration
 
 ## Future Enhancements
 
-- Active Directory domain controller implementation
-- Group Policy administration
-- DHCP server configuration
-- Remote Desktop Protocol (RDP)
-- IT help desk ticket management
+- Independent Active Directory implementation
+- Group Policy management
+- DHCP server deployment
+- Remote Desktop Protocol
+- IT help desk ticketing
 - Automated infrastructure monitoring
 
-## Conclusion
+---
 
-This project demonstrates practical exposure to IT infrastructure operations, desktop support, system administration, networking and remote troubleshooting in a virtualized environment.
+<div align="center">
 
 
+
+
+
+</div>
